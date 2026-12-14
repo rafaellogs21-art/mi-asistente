@@ -105,7 +105,9 @@
       if (fecha) {
         const h = document.createElement("div");
         h.className = "hora";
-        h.innerText = fecha.toString().slice(-5);
+        const d = new Date(fecha);
+h.innerText = isNaN(d.getTime()) ? fecha.toString().slice(-5) : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
         div.appendChild(h);
       }
       chatDiv.appendChild(div);
