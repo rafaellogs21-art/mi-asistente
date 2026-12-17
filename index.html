@@ -239,17 +239,19 @@
       scroll-behavior: smooth;
     }
 
-    .msg {
+        .msg {
       max-width: 88%;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 16px;
       font-size: 14px;
       line-height: 1.48;
-      white-space: pre-wrap;
       word-wrap: break-word;
+      flex-shrink: 0;
       backdrop-filter: blur(12px);
       animation: fadeUp 0.18s ease-out;
     }
+    .msg-text { white-space: pre-wrap; }
+
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -819,7 +821,8 @@
 
         return `
           <div class="msg ${isUser ? "user" : "lucy"}">
-            <div>${esc(texto)}</div>
+                        <div class="msg-text">${esc(String(texto).trim())}</div>
+
             ${cardsHtml}
             ${(hora || undoHtml) ? `<div class="msg-meta"><span>${esc(hora)}</span>${undoHtml}</div>` : ""}
           </div>
