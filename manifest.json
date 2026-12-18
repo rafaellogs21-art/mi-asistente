@@ -1,13 +1,12 @@
 {
-  "name": "Lucy · Centro de Mando",
+  "name": "Lucy · Asistente",
   "short_name": "Lucy",
-  "description": "Asistente ejecutiva personal conectada a Google Sheets y MacroDroid.",
+  "description": "Asistente personal ejecutiva en azul pastel.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#07090f",
-  "theme_color": "#07090f",
+  "background_color": "#eef6fd",
+  "theme_color": "#b6dcfa",
   "icons": [
     {
       "src": "./icon.svg",
