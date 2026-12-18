@@ -9,10 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="Lucy" />
   <title>Lucy · Asistente</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=2" />
-<link rel="apple-touch-icon" href="./icon.svg?v=2" />
+  <link rel="apple-touch-icon" href="./icon.svg?v=2" />
   <link rel="manifest" href="./manifest.json" />
   <style>
-    /* ===== PALETA AZUL PASTEL ESCALONADA (POR DEFECTO) ===== */
     :root {
       --page-bg: #eef6fd;
       --shell-bg: linear-gradient(155deg, #bfe1fc 0%, #a5d2fa 100%);
@@ -48,7 +47,6 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* ===== MODO NOCTURNO AZUL SUAVE (OPCIONAL) ===== */
     [data-theme="dark"] {
       --page-bg: #0c1420;
       --shell-bg: linear-gradient(155deg, #162436 0%, #111c2b 100%);
@@ -104,7 +102,6 @@
         radial-gradient(circle at 88% 90%, rgba(186, 224, 253, 0.36), transparent 44%);
     }
 
-    /* ---------- MARCO EXTERIOR REDONDEADO (ESTILO REFERENCIA) ---------- */
     .shell {
       width: 100%;
       max-width: 1080px;
@@ -123,7 +120,6 @@
     }
     [data-theme="dark"] .shell { border-color: var(--border); }
 
-    /* ---------- CAJA DE DIÁLOGO IZQUIERDA ---------- */
     .dialog-panel {
       background: var(--dialog-bg);
       border-radius: 24px;
@@ -202,7 +198,6 @@
       color: var(--text);
     }
 
-    /* ---------- VISTAS INTERNAS ---------- */
     .main {
       flex: 1;
       min-height: 0;
@@ -235,7 +230,6 @@
       border-radius: 99px;
     }
 
-    /* ---------- MENSAJES DE CHAT ---------- */
     .msg {
       max-width: 82%;
       padding: 11px 15px;
@@ -244,10 +238,11 @@
       line-height: 1.48;
       word-wrap: break-word;
       flex-shrink: 0;
-      animation: fadeUp 0.18s ease-out;
+      animation: fadeUp 0.16s ease-out;
       box-shadow: var(--shadow-card);
     }
     .msg-text { white-space: pre-wrap; }
+    .msg.typing { opacity: 0.78; font-style: italic; color: var(--muted); }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(6px); }
@@ -280,7 +275,6 @@
       gap: 10px;
     }
 
-    /* ---------- CHIPS RÁPIDOS ---------- */
     .quick-chips {
       display: flex;
       gap: 8px;
@@ -311,7 +305,6 @@
       transform: translateY(-1px);
     }
 
-    /* ---------- COMPOSER PÍLDORA BLANCA + BOTÓN CIRCULAR (COMO REFERENCIA) ---------- */
     .composer-wrap {
       padding: 4px 18px 16px;
       display: flex;
@@ -370,7 +363,6 @@
     .voice-btn:hover { background: var(--accent-soft); }
     .voice-btn:active { transform: scale(0.92); }
 
-    /* Botón circular blanco con núcleo azul pastel */
     .send-ring {
       width: 48px;
       height: 48px;
@@ -401,7 +393,6 @@
       padding-left: 2px;
     }
 
-    /* ---------- BARRA LATERAL DERECHA (ESTILO REFERENCIA) ---------- */
     .sidebar {
       display: flex;
       flex-direction: column;
@@ -474,9 +465,7 @@
       text-align: left;
       transition: background 0.16s, border-color 0.16s, transform 0.12s;
     }
-    .side-item:hover {
-      background: rgba(255, 255, 255, 0.35);
-    }
+    .side-item:hover { background: rgba(255, 255, 255, 0.35); }
     [data-theme="dark"] .side-item:hover { background: rgba(255, 255, 255, 0.06); }
 
     .side-item.active {
@@ -494,7 +483,6 @@
       min-width: 0;
     }
 
-    /* Puntos circulares característicos de la referencia */
     .side-dot {
       width: 18px;
       height: 18px;
@@ -526,7 +514,6 @@
     [data-theme="dark"] .side-count { background: var(--accent-soft); color: var(--accent); }
     .side-count.show { display: inline-block; }
 
-    /* Contexto (clima, próximo evento, modelo) */
     .side-context {
       background: rgba(255, 255, 255, 0.42);
       border: 1px solid rgba(255, 255, 255, 0.52);
@@ -542,12 +529,7 @@
       background: rgba(255, 255, 255, 0.04);
       border-color: var(--border);
     }
-    .ctx-line {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      line-height: 1.35;
-    }
+    .ctx-line { display: flex; align-items: center; gap: 7px; line-height: 1.35; }
     .ctx-badge {
       align-self: flex-start;
       font-size: 10.5px;
@@ -559,11 +541,7 @@
       border: 1px solid var(--border);
     }
 
-    .side-links {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .side-links { display: flex; flex-direction: column; gap: 6px; }
     .ext-pill {
       display: flex;
       align-items: center;
@@ -613,7 +591,6 @@
     .circle-tool.spinning { animation: spin 0.9s linear infinite; pointer-events: none; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ---------- TARJETAS Y FORMULARIOS (PENDIENTES / PUENTE / MEMORIA) ---------- */
     .panel-form {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -625,11 +602,7 @@
       box-shadow: var(--shadow-card);
     }
 
-    .field-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .field-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .input, .select {
       flex: 1;
@@ -667,7 +640,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      animation: fadeUp 0.18s ease-out;
+      animation: fadeUp 0.16s ease-out;
     }
     .rich-card.ok { border-left-color: var(--ok); }
     .rich-card.warn { border-left-color: var(--warn); }
@@ -681,12 +654,7 @@
     }
     .card-title { font-size: 14px; font-weight: 650; color: var(--text); line-height: 1.38; }
     .card-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 4px;
-    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
 
     .badge {
       font-size: 10.5px;
@@ -715,11 +683,7 @@
     }
     .btn:hover { border-color: var(--accent); background: var(--dialog-soft); }
     .btn:active { transform: scale(0.96); }
-    .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
     .btn.primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
     .btn.ok { background: var(--ok-bg); border-color: rgba(38, 146, 106, 0.3); color: var(--ok); }
     .btn.warn { background: var(--warn-bg); border-color: rgba(183, 119, 26, 0.3); color: var(--warn); }
@@ -737,7 +701,6 @@
     }
     [data-theme="dark"] .empty { background: rgba(255, 255, 255, 0.03); }
 
-    /* ---------- BARRA INFERIOR (SOLO CELULAR < 640px) ---------- */
     .mob-context-strip {
       display: none;
       gap: 7px;
@@ -805,7 +768,6 @@
     }
     .bnav-badge.show { display: inline-block; }
 
-    /* ---------- TOAST Y MODAL ---------- */
     .toast {
       position: fixed;
       bottom: calc(82px + var(--safe-bottom));
@@ -853,9 +815,6 @@
     .modal h2 { font-size: 16.5px; color: var(--text); }
     .modal p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 
-    /* ============================================================
-       TABLET (640px – 899px): marco pastel compacto
-       ============================================================ */
     @media (max-width: 899px) and (min-width: 640px) {
       body { padding: 12px; }
       .shell {
@@ -871,9 +830,6 @@
       .composer-wrap { padding: 4px 14px 14px; }
     }
 
-    /* ============================================================
-       CELULAR (< 640px): pantalla completa a una mano + barra inferior
-       ============================================================ */
     @media (max-width: 639px) {
       body { padding: 0; background-image: none; }
       .shell {
@@ -890,11 +846,7 @@
         flex-direction: column;
       }
       .sidebar { display: none; }
-      .dialog-panel {
-        flex: 1;
-        border-radius: 0;
-        box-shadow: none;
-      }
+      .dialog-panel { flex: 1; border-radius: 0; box-shadow: none; }
       .dialog-top {
         padding: calc(12px + var(--safe-top)) 14px 10px;
         background: var(--shell-solid);
@@ -916,7 +868,6 @@
 </head>
 <body>
   <div class="shell">
-    <!-- CAJA DE DIÁLOGO PRINCIPAL -->
     <section class="dialog-panel">
       <header class="dialog-top">
         <div class="mob-brand-left">
@@ -939,7 +890,6 @@
       <div class="mob-context-strip" id="mobContextStrip"></div>
 
       <main class="main">
-        <!-- VISTA CHAT -->
         <section class="view active" id="view-chat">
           <div class="scroll-area" id="chatList"></div>
           <div class="quick-chips">
@@ -958,7 +908,6 @@
           </div>
         </section>
 
-        <!-- VISTA PENDIENTES -->
         <section class="view" id="view-pendientes">
           <div class="scroll-area">
             <form class="panel-form" id="formPendiente">
@@ -977,7 +926,6 @@
           </div>
         </section>
 
-        <!-- VISTA PUENTE PC -->
         <section class="view" id="view-puente">
           <div class="scroll-area">
             <form class="panel-form" id="formPuente">
@@ -1000,7 +948,6 @@
           </div>
         </section>
 
-        <!-- VISTA MEMORIA -->
         <section class="view" id="view-memoria">
           <div class="scroll-area">
             <form class="panel-form" id="formMemoria">
@@ -1020,7 +967,6 @@
       </main>
     </section>
 
-    <!-- BARRA LATERAL DERECHA (PC Y TABLET) -->
     <aside class="sidebar">
       <div class="assistant-pill">
         <span class="orb-mini" id="orbSide"></span>
@@ -1064,7 +1010,6 @@
       </div>
     </aside>
 
-    <!-- NAVEGACIÓN INFERIOR (SOLO CELULAR) -->
     <nav class="bottom-nav">
       <button class="bnav-btn active" data-tab="chat">
         <span class="ico">✦</span><span>Chat</span>
@@ -1126,6 +1071,10 @@
       return localStorage.getItem(STORAGE_KEY) || DEFAULT_API_URL;
     }
 
+    function guardarCache() {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
     function esc(str) {
       return String(str == null ? "" : str)
         .replace(/&/g, "&amp;")
@@ -1156,6 +1105,12 @@
         if (el) el.classList.toggle("spinning", mode === "thinking");
       });
       if (statusText) $("statusLine").textContent = statusText;
+    }
+
+    function fechaMasMinutos(min) {
+      const d = new Date(Date.now() + (min || 60) * 60000);
+      const pad = (n) => String(n).padStart(2, "0");
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
     }
 
     async function apiGet() {
@@ -1189,7 +1144,7 @@
       if (Array.isArray(src.puente)) state.puente = src.puente;
       if (Array.isArray(src.historial)) state.historial = src.historial;
 
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(state)); } catch (_) {}
+      guardarCache();
       renderAll();
     }
 
@@ -1232,21 +1187,18 @@
       const evHora = state.proximo_evento && state.proximo_evento.hora ? ` · ${state.proximo_evento.hora}` : "";
       const modelo = state.modelo_activo || "Activa";
 
-      // Sidebar (PC / Tablet)
       let sideHtml = `<span class="ctx-badge">${esc(modelo)}</span>`;
       if (climaTxt) sideHtml += `<div class="ctx-line"><span>☁</span><span>${esc(climaTxt)}</span></div>`;
       if (evTxt) sideHtml += `<div class="ctx-line"><span>◷</span><span>${esc(evTxt + evHora)}</span></div>`;
       sideHtml += `<div class="ctx-line"><span>☑</span><span>${state.pendientes.length} pendientes abiertos</span></div>`;
       $("sideContext").innerHTML = sideHtml;
 
-      // Links externos
       const estudioUrl = state.url_estudio || "https://rafaellogs21-art.github.io/estudio-medico/";
       $("sideLinks").innerHTML = `
         <a class="ext-pill" href="${esc(estudioUrl)}" target="_blank" rel="noopener"><span>Estudio Médico</span><span>↗</span></a>
         <a class="ext-pill" href="https://rafaellogs21-art.github.io/boveda-medica/" target="_blank" rel="noopener"><span>Bóveda Médica</span><span>↗</span></a>
       `;
 
-      // Franja compacta móvil
       const mobPills = [];
       if (climaTxt) mobPills.push(`<span class="mob-ctx-pill">☁ ${esc(climaTxt)}</span>`);
       if (evTxt) mobPills.push(`<span class="mob-ctx-pill">◷ ${esc(evTxt + evHora)}</span>`);
@@ -1271,7 +1223,7 @@
         const undoHtml = h.token ? `<button class="btn warn" data-undo="${esc(h.token)}">↶ Deshacer</button>` : "";
 
         return `
-          <div class="msg ${isUser ? "user" : "lucy"}">
+          <div class="msg ${isUser ? "user" : "lucy"} ${h.typing ? "typing" : ""}">
             <div class="msg-text">${esc(String(texto).trim())}</div>
             ${cardsHtml}
             ${(hora || undoHtml) ? `<div class="msg-meta"><span>${esc(hora)}</span>${undoHtml}</div>` : ""}
@@ -1406,11 +1358,14 @@
       $("btnSend").disabled = true;
 
       state.historial.push({ rol: "usuario", texto, hora: "Ahora" });
+      state.historial.push({ rol: "lucy", texto: "Procesando…", typing: true });
       renderChat();
-      setOrb("thinking", "Lucy está procesando…");
+      setOrb("thinking", "Lucy está respondiendo…");
 
       try {
         const res = await apiPost({ mensaje: texto });
+        state.historial = state.historial.filter((m) => !m.typing);
+
         const reply = res.respuesta || res.texto || res.mensaje || "Instrucción procesada.";
         const tarjetas = Array.isArray(res.tarjetas) ? res.tarjetas : (res.tarjeta ? [res.tarjeta] : []);
         const token = res.token || res.deshacer_token || "";
@@ -1421,15 +1376,18 @@
           if (ult && (tarjetas.length || token)) {
             ult.tarjetas = ult.tarjetas || tarjetas;
             ult.token = ult.token || token;
+            guardarCache();
             renderChat();
           }
         } else {
           state.historial.push({ rol: "lucy", texto: reply, tarjetas, token, hora: "Ahora" });
+          guardarCache();
           renderChat();
           cargarEstado(true);
         }
         setOrb("idle", "En línea · Lista para órdenes");
       } catch (err) {
+        state.historial = state.historial.filter((m) => !m.typing);
         setOrb("error", "Error al enviar mensaje");
         state.historial.push({ rol: "lucy", texto: "No pude contactar a Apps Script (" + err.message + ").", hora: "Error" });
         renderChat();
@@ -1438,32 +1396,53 @@
       }
     }
 
+    // ===== UI OPTIMISTA (0 ms) PARA PENDIENTES =====
     async function accionPendiente(accion, id) {
-      setOrb("thinking", "Actualizando pendiente…");
+      const copia = state.pendientes.map((x) => Object.assign({}, x));
+
+      if (accion === "pendiente_completar" || accion === "pendiente_borrar") {
+        state.pendientes = state.pendientes.filter((p) => String(p.id || p.ID || "") !== String(id));
+        showToast(accion === "pendiente_completar" ? "✓ Pendiente completado" : "Pendiente eliminado");
+      } else if (accion === "pendiente_posponer") {
+        const nuevaFecha = fechaMasMinutos(60);
+        state.pendientes = state.pendientes.map((p) =>
+          String(p.id || p.ID || "") === String(id) ? Object.assign({}, p, { fecha: nuevaFecha }) : p
+        );
+        showToast("Pospuesto 1 hora");
+      }
+
+      guardarCache();
+      renderPendientes();
+      renderContext();
+
       try {
-        const res = await apiPost({ accion, id });
-        if (res.estado) aplicarEstado(res.estado); else await cargarEstado(true);
-        const msg = accion === "pendiente_completar" ? "✓ Pendiente completado"
-                  : accion === "pendiente_posponer" ? "Pospuesto 1 hora"
-                  : "Pendiente eliminado";
-        showToast(msg);
-        setOrb("idle", "En línea · Lista para órdenes");
+        const res = await apiPost({ accion, id, sin_estado: true });
+        if (!res || res.ok === false) throw new Error((res && res.error) || "No se pudo guardar");
       } catch (err) {
-        setOrb("error", "Error al actualizar");
-        showToast("Error: " + err.message);
+        state.pendientes = copia;
+        guardarCache();
+        renderPendientes();
+        renderContext();
+        showToast("Error al guardar · cambio revertido");
       }
     }
 
+    // ===== UI OPTIMISTA (0 ms) PARA MEMORIA =====
     async function borrarMemoria(id, etiqueta) {
-      setOrb("thinking", "Eliminando de memoria…");
+      const copia = state.memoria.map((x) => Object.assign({}, x));
+      state.memoria = state.memoria.filter((m) => String(m.id || m.ID || "") !== String(id));
+      guardarCache();
+      renderMemoria();
+      showToast("Dato eliminado");
+
       try {
-        const res = await apiPost({ accion: "memoria_borrar", id, etiqueta, buscar: etiqueta });
-        if (res.estado) aplicarEstado(res.estado); else await cargarEstado(true);
-        showToast("Dato eliminado");
-        setOrb("idle", "En línea · Lista para órdenes");
+        const res = await apiPost({ accion: "memoria_borrar", id, etiqueta, buscar: etiqueta, sin_estado: true });
+        if (!res || res.ok === false) throw new Error("No se pudo borrar");
       } catch (err) {
-        setOrb("error", "Error en memoria");
-        showToast("Error: " + err.message);
+        state.memoria = copia;
+        guardarCache();
+        renderMemoria();
+        showToast("Error al borrar · dato restaurado");
       }
     }
 
@@ -1558,60 +1537,91 @@
       this.style.height = Math.min(this.scrollHeight, 96) + "px";
     });
 
+    // ===== AGREGAR PENDIENTE OPTIMISTA (0 ms) =====
     $("formPendiente").addEventListener("submit", async (e) => {
       e.preventDefault();
       const tarea = $("pTarea").value.trim();
       const fecha = $("pFecha").value.trim();
       if (!tarea) return;
-      setOrb("thinking", "Guardando pendiente…");
+
+      const tmpId = "tmp_" + Date.now();
+      const copia = state.pendientes.map((x) => Object.assign({}, x));
+      state.pendientes.push({ id: tmpId, tarea, fecha, estado: "Pendiente" });
+      $("pTarea").value = "";
+      $("pFecha").value = "";
+      guardarCache();
+      renderPendientes();
+      renderContext();
+      showToast("Pendiente agregado");
+
       try {
-        const res = await apiPost({ accion: "pendiente_agregar", tarea, fecha });
-        $("pTarea").value = "";
-        $("pFecha").value = "";
-        if (res.estado) aplicarEstado(res.estado); else await cargarEstado(true);
-        showToast("Pendiente agregado");
-        setOrb("idle", "En línea · Lista para órdenes");
+        const res = await apiPost({ accion: "pendiente_agregar", tarea, fecha, sin_estado: true });
+        if (!res || res.ok === false) throw new Error("Error al guardar");
+        if (res.tarjeta && res.tarjeta.id != null) {
+          state.pendientes = state.pendientes.map((p) =>
+            p.id === tmpId ? Object.assign({}, p, { id: String(res.tarjeta.id) }) : p
+          );
+          guardarCache();
+          renderPendientes();
+        }
       } catch (err) {
-        setOrb("error", "Error al guardar");
-        showToast("Error: " + err.message);
+        state.pendientes = copia;
+        guardarCache();
+        renderPendientes();
+        renderContext();
+        showToast("Error al guardar pendiente");
       }
     });
 
+    // ===== ENVIAR AL PUENTE OPTIMISTA (0 ms) =====
     $("formPuente").addEventListener("submit", async (e) => {
       e.preventDefault();
       const contenido = $("bContenido").value.trim();
       const direccion = $("bDireccion").value;
       const tipo_dato = $("bTipo").value;
       if (!contenido) return;
-      setOrb("thinking", "Enviando al puente…");
+
+      const copia = state.puente.map((x) => Object.assign({}, x));
+      state.puente.unshift({ id: "tmp_" + Date.now(), fecha: "Ahora", direccion, tipo: tipo_dato, contenido });
+      $("bContenido").value = "";
+      guardarCache();
+      renderPuente();
+      showToast(direccion === "PC->CEL" ? "Enviado a tu Xiaomi" : "Guardado en Puente PC");
+
       try {
-        const res = await apiPost({ accion: "puente_enviar", direccion, tipo_dato, contenido });
-        $("bContenido").value = "";
-        if (res.estado) aplicarEstado(res.estado); else await cargarEstado(true);
-        showToast(direccion === "PC->CEL" ? "Enviado a tu Xiaomi" : "Guardado en Puente PC");
-        setOrb("idle", "En línea · Lista para órdenes");
+        const res = await apiPost({ accion: "puente_enviar", direccion, tipo_dato, contenido, sin_estado: true });
+        if (!res || res.ok === false) throw new Error("Error en Puente");
       } catch (err) {
-        setOrb("error", "Error en Puente");
-        showToast("Error: " + err.message);
+        state.puente = copia;
+        guardarCache();
+        renderPuente();
+        showToast("Error al enviar al Puente");
       }
     });
 
+    // ===== AGREGAR MEMORIA OPTIMISTA (0 ms) =====
     $("formMemoria").addEventListener("submit", async (e) => {
       e.preventDefault();
       const etiqueta = $("mEtiqueta").value.trim();
       const dato = $("mDato").value.trim();
       if (!etiqueta || !dato) return;
-      setOrb("thinking", "Guardando en memoria…");
+
+      const copia = state.memoria.map((x) => Object.assign({}, x));
+      state.memoria.push({ id: "tmp_" + Date.now(), etiqueta, dato, fecha: "Hoy" });
+      $("mEtiqueta").value = "";
+      $("mDato").value = "";
+      guardarCache();
+      renderMemoria();
+      showToast("Guardado en memoria");
+
       try {
         const res = await apiPost({ accion: "memoria_agregar", etiqueta, dato });
-        $("mEtiqueta").value = "";
-        $("mDato").value = "";
-        if (res.estado) aplicarEstado(res.estado); else await cargarEstado(true);
-        showToast("Guardado en memoria");
-        setOrb("idle", "En línea · Lista para órdenes");
+        if (res && res.estado) aplicarEstado(res.estado);
       } catch (err) {
-        setOrb("error", "Error en memoria");
-        showToast("Error: " + err.message);
+        state.memoria = copia;
+        guardarCache();
+        renderMemoria();
+        showToast("Error al guardar en memoria");
       }
     });
 
