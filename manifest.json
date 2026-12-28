@@ -1,18 +1,12 @@
 {
   "name": "Lucy · Asistente",
   "short_name": "Lucy",
-  "description": "Asistente personal ejecutiva en azul pastel.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#eef6fd",
-  "theme_color": "#b6dcfa",
+  "background_color": "#f6f7f9",
+  "theme_color": "#1d437c",
   "icons": [
-    {
-      "src": "./icon.svg?v=2",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }
